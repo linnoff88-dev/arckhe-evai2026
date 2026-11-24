@@ -23,12 +23,12 @@ Os **15 roteiros completos estão prontos** em `conteudo-final/` (arquivos `01-*
 
 ## Próximo passo (em aberto)
 
-Decidir o formato de produção dos roteiros: vídeo (skills de vídeo INEMA), curso HTML (formato-curso) e/ou publicação no portal.
+Decidir o formato de produção dos roteiros: vídeo (skills de vídeo ARCKHÉ), curso HTML (formato-curso) e/ou publicação no portal.
 
 ## Arquivos desta iniciativa
 
 **Entregáveis (vão pro git):**
-- `curso/` — curso HTML no formato INEMA v5, PRONTO: `index.html` (landing) + `curso.html` (página única com trilha + 8 aulas) + `assets/` (motor) + `fragments/` (fonte das views; `curso.html` = concatenação dos fragmentos) + `roteiros/` (roteiros 01–08 despersonalizados)
+- `curso/` — curso HTML no formato ARCKHÉ v5, PRONTO: `index.html` (landing) + `curso.html` (página única com trilha + 8 aulas) + `assets/` (motor) + `fragments/` (fonte das views; `curso.html` = concatenação dos fragmentos) + `roteiros/` (roteiros 01–08 despersonalizados)
 - `lives/` — os 7 roteiros de palestras/vídeos avulsos (09–15) despersonalizados
 - `objetivo.md` — este arquivo
 
