@@ -1,145 +1,73 @@
-<!DOCTYPE html>
-
-<html data-theme="dark" lang="pt-BR">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="NEGOCIOIA-V5" name="curso"/>
-<title>Como montar um negócio de serviços de IA · ARCKHÉ AI</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/arckhe-evai2026/curso-e-live/curso/fragments/" rel="stylesheet"/>
-<script>(function(){try{var m=document.querySelector('meta[name=curso]');var CK=(m&&m.content)||'v5:curso';var s=JSON.parse(localStorage.getItem(CK));if(s&&s.prefs&&s.prefs.theme)document.documentElement.setAttribute('data-theme',s.prefs.theme);}catch(e){}})();</script>
-<!--
-  PROTOCOLO DE DESCOBERTA (formato-curso-v5, Passo 0 — respondido pelo usuário em 2026-07-10):
-  - Público específico: profissionais liberais e de escritório, 40+, buscando renda nova com serviços de IA.
-  - Profissões-alvo (≥2): contador(a) · advogado(a) · corretor(a) de imóveis · assistente administrativa.
-  - Familiaridade com tecnologia: usa computador no dia a dia (e-mail, WhatsApp, planilha); nunca programou.
-  - Resultado prático esperado: sair sabendo fechar e entregar o primeiro serviço de IA pago.
-  - Tempo por sessêo: 30 a 60 minutos.
-  Decisêo de produçêo: nenhuma prática em modo "codigo"; zero .termdemo (nêo há comando real de terminal
-  em nenhum step — público leigo, práticas em prompt/tarefa/análise).
--->
-<style>
-  .view{display:none}.view.active{display:block}
-  .lnav{max-width:1160px;margin:0 auto 5vh;padding:0 clamp(24px,5vw,60px);display:flex;justify-content:space-between;gap:12px}
-  .lnav a{font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line2);border-radius:12px;padding:12px 16px}
-  .lnav a:hover{border-color:var(--accent);color:var(--ink)}
-  #v-trilha .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(24px,5vw,60px)}
-  #v-trilha .t-hero{position:relative;overflow:hidden;padding:20vh 0 8vh;border-bottom:1px solid var(--line)}
-  #v-trilha h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6.4vw,72px);line-height:1;letter-spacing:-.025em;margin:0 0 22px}
-  #v-trilha h1 em{font-style:italic;color:var(--accent)}
-  #v-trilha .lead{font-family:var(--serif);font-size:clamp(19px,2.1vw,24px);line-height:1.5;color:var(--ink-soft);max-width:46ch;margin:0 0 30px}
-  #v-trilha section{padding:8vh 0}
-  #v-trilha .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
-  #v-trilha h2{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.6vw,38px);margin:0 0 28px}
-  #v-trilha .aulas{display:grid;gap:14px}
-  #v-trilha .au{display:grid;grid-template-columns:56px 1fr auto;gap:20px;align-items:center;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
-  #v-trilha .au .num{font-family:var(--serif);font-size:30px;color:var(--accent);text-align:center}
-  #v-trilha .au h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 5px}
-  #v-trilha .au p{margin:0;color:var(--muted);font-size:14.5px}
-  #v-trilha .au .meta{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap;text-align:right}
-  #v-trilha .au .prog{position:static;margin-top:10px;height:5px;border-radius:99px;background:var(--line);overflow:hidden;max-width:220px;width:auto}
-  #v-trilha .au .prog i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s}
-  #v-trilha footer{max-width:1080px;margin:0 auto;padding:6vh clamp(24px,5vw,60px) 12vh;color:var(--faint);text-align:center;font-family:var(--serif);font-style:italic;border-top:1px solid var(--line)}
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="00-head.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../en/fragments/00-head.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../es/fragments/00-head.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<div class="bar"><div class="bar-inner">
-<span class="brand"><a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a><a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">PRO</a><a class="course" href="index.html">Negócio de serviços de IA</a></span>
-<a class="back" href="#trilha" style="display:none">← trilha</a>
-<button class="pill" id="pill" style="display:none">0 lido</button>
-<button id="revbtn">revisar <span id="revn">0</span></button>
-<button id="exbtn">exercícios</button>
-<button id="jorbtn">jornada</button>
-<button aria-label="Como funciona" id="helpbtn">?</button>
-<button aria-label="Preferências de leitura" id="prefsbtn">Aa</button>
-<button id="themebtn">tema: escuro</button>
-</div></div>
-<!-- ===== TRILHA ===== -->
-<section class="view" id="v-trilha">
-<header class="t-hero"><div class="wrap">
-<p class="kicker">Curso · ARCKHÉ AI</p>
-<h1>Um negócio de <em>serviços de IA</em></h1>
-<p class="lead">Oito aulas para sair do zero e fechar seu primeiro serviço de IA pago — sem saber programar, usando o que você já domina: a sua profissêo.</p>
-</div></header>
-<section><div class="wrap">
-<div class="statcards"></div>
-<p class="eyebrow">Aulas</p>
-<h2>Do primeiro contato ao contrato</h2>
-<div class="aulas">
-<a class="au on" data-aula="1" href="#aula-1">
-<div class="num">1</div>
-<div><h3>Seus primeiros 30 dias</h3><p>Saia com 3 oportunidades reais mapeadas no seu círculo de contatos e um plano de 30 dias para o primeiro trabalho pago.</p><div class="prog"><i></i></div></div>
-<div class="meta">22 min · abrir →</div>
-</a>
-<a class="au on" data-aula="2" href="#aula-2">
-<div class="num">2</div>
-<div><h3>O motor por dentro: as 3 camadas</h3><p>Desenhe num papel as 3 camadas de qualquer automaçêo profissional — e saiba identificar a que falta em qualquer proposta.</p><div class="prog"><i></i></div></div>
-<div class="meta">20 min · abrir →</div>
-</a>
-<a class="au on" data-aula="3" href="#aula-3">
-<div class="num">3</div>
-<div><h3>Seu motor de conteúdo</h3><p>Saia com um pedido de conteúdo testado que transforma 1 texto seu em publicações para 2 redes diferentes.</p><div class="prog"><i></i></div></div>
-<div class="meta">24 min · abrir →</div>
-</a>
-<a class="au on" data-aula="4" href="#aula-4">
-<div class="num">4</div>
-<div><h3>O atendente que fala: IA por voz</h3><p>Avalie um atendente de IA por voz como profissional: os 5 jeitos como ele falha e o que exigir antes do cliente.</p><div class="prog"><i></i></div></div>
-<div class="meta">20 min · abrir →</div>
-</a>
-<a class="au on" data-aula="5" href="#aula-5">
-<div class="num">5</div>
-<div><h3>Confiar ou conferir? Teste antes do cliente</h3><p>Monte um gabarito de 5 perguntas do seu trabalho e diga, com número, se a IA está pronta para o seu cliente.</p><div class="prog"><i></i></div></div>
-<div class="meta">22 min · abrir →</div>
-</a>
-<a class="au on" data-aula="6" href="#aula-6">
-<div class="num">6</div>
-<div><h3>Um assistente com a memória do seu negócio</h3><p>Escreva o manual que faz qualquer assistente de IA responder do seu jeito desde a primeira pergunta.</p><div class="prog"><i></i></div></div>
-<div class="meta">22 min · abrir →</div>
-</a>
-<a class="au on" data-aula="7" href="#aula-7">
-<div class="num">7</div>
-<div><h3>Agentes que trabalham enquanto você dorme</h3><p>Decida quanta liberdade dar a um agente de IA — e saiba onde fica o botêo de parar de cada tarefa.</p><div class="prog"><i></i></div></div>
-<div class="meta">20 min · abrir →</div>
-</a>
-<a class="au on" data-aula="8" href="#aula-8">
-<div class="num">8</div>
-<div><h3>Vendendo para empresas grandes</h3><p>Preencha o mapa de 6 perguntas que transforma conversa com empresa grande em contrato assinado.</p><div class="prog"><i></i></div></div>
-<div class="meta">22 min · abrir →</div>
-</a>
-</div>
-</div></section>
-<footer><div class="wrap">Como montar um negócio de serviços de IA · ARCKHÉ AI</div></footer>
-</section>
+<!DOCTYPE html> <html data-theme="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="NEGOCIOIA-V5" name="curso"> <title>Como montar um negócio de serviços de IA · ARCKHÉ AI</title> <link href="https://fonts.googleapis.com" rel="preconnect"> <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"> <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <link href="https://linnoff88-dev.github.io/arckhe-evai2026/curso-e-live/curso/fragments/" rel="stylesheet"> <script>(function(){try{var m=document.querySelector('meta[name=curso]');var CK=(m&&m.content)||'v5:curso';var s=JSON.parse(localStorage.getItem(CK));if(s&&s.prefs&&s.prefs.theme)document.documentElement.setAttribute('data-theme',s.prefs.theme);}catch(e){}})();</script> <style>.view{display:none}.view.active{display:block}.lnav{max-width:1160px;margin:0 auto 5vh;padding:0 clamp(24px,5vw,60px);display:flex;justify-content:space-between;gap:12px}.lnav a{font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line2);border-radius:12px;padding:12px 16px}.lnav a:hover{border-color:var(--accent);color:var(--ink)}#v-trilha .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(24px,5vw,60px)}#v-trilha .t-hero{position:relative;overflow:hidden;padding:20vh 0 8vh;border-bottom:1px solid var(--line)}#v-trilha h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6.4vw,72px);line-height:1;letter-spacing:-.025em;margin:0 0 22px}#v-trilha h1 em{font-style:italic;color:var(--accent)}#v-trilha .lead{font-family:var(--serif);font-size:clamp(19px,2.1vw,24px);line-height:1.5;color:var(--ink-soft);max-width:46ch;margin:0 0 30px}#v-trilha section{padding:8vh 0}#v-trilha .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}#v-trilha h2{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.6vw,38px);margin:0 0 28px}#v-trilha .aulas{display:grid;gap:14px}#v-trilha .au{display:grid;grid-template-columns:56px 1fr auto;gap:20px;align-items:center;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px}#v-trilha .au .num{font-family:var(--serif);font-size:30px;color:var(--accent);text-align:center}#v-trilha .au h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 5px}#v-trilha .au p{margin:0;color:var(--muted);font-size:14.5px}#v-trilha .au .meta{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap;text-align:right}#v-trilha .au .prog{position:static;margin-top:10px;height:5px;border-radius:99px;background:var(--line);overflow:hidden;max-width:220px;width:auto}#v-trilha .au .prog i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s}#v-trilha footer{max-width:1080px;margin:0 auto;padding:6vh clamp(24px,5vw,60px) 12vh;color:var(--faint);text-align:center;font-family:var(--serif);font-style:italic;border-top:1px solid var(--line)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F6F1E7;--bg2:#EFE8D8;--panel:#FFFFFF;--ink:#2A2620;--ink-soft:#463F33;--muted:#736A58;--faint:#9A9182;--line:#E4DAC7;--line2:#D7CBB2;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-theme=sepia]{--bg:#ECE0C9;--bg2:#E4D6BB;--panel:#F5ECD7;--ink:#43331F;--ink-soft:#5A4A34;--muted:#7C6A50;--faint:#9C8A6C;--line:#D8C8A9;--line2:#C9B792;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito] .wrap{max-width:920px}html[data-line-width="70"],html[data-line-width=largo] .wrap{max-width:1240px}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="00-head.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../en/fragments/00-head.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../es/fragments/00-head.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <div class="bar"><div class="bar-inner"> <span class="brand"><a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a><a class="course" href="index.html">Negócio de serviços de IA</a></span> <a class="back" href="#trilha" style="display:none">← trilha</a> <button class="pill" id="pill" style="display:none">0 lido</button> <button id="revbtn">revisar <span id="revn">0</span></button> <button id="exbtn">exercícios</button> <button id="jorbtn">jornada</button> <button aria-label="Como funciona" id="helpbtn">?</button> <button aria-label="Preferências de leitura" id="prefsbtn">Aa</button> <button id="themebtn">tema: escuro</button> </div></div> <section class="view" id="v-trilha"> <header class="t-hero"><div class="wrap"> <p class="kicker">Curso · ARCKHÉ AI</p> <h1>Um negócio de <em>serviços de IA</em></h1> <p class="lead">Oito aulas para sair do zero e fechar seu primeiro serviço de IA pago — sem saber programar, usando o que você já domina: a sua profissão.</p> </div></header> <section><div class="wrap"> <div class="statcards"></div> <p class="eyebrow">Aulas</p> <h2>Do primeiro contato ao contrato</h2> <div class="aulas"> <a class="au on" data-aula="1" href="#aula-1"> <div class="num">1</div> <div><h3>Seus primeiros 30 dias</h3><p>Saia com 3 oportunidades reais mapeadas no seu círculo de contatos e um plano de 30 dias para o primeiro trabalho pago.</p><div class="prog"><i></i></div></div> <div class="meta">22 min · abrir →</div> </a> <a class="au on" data-aula="2" href="#aula-2"> <div class="num">2</div> <div><h3>O motor por dentro: as 3 camadas</h3><p>Desenhe num papel as 3 camadas de qualquer automação profissional — e saiba identificar a que falta em qualquer proposta.</p><div class="prog"><i></i></div></div> <div class="meta">20 min · abrir →</div> </a> <a class="au on" data-aula="3" href="#aula-3"> <div class="num">3</div> <div><h3>Seu motor de conteúdo</h3><p>Saia com um pedido de conteúdo testado que transforma 1 texto seu em publicações para 2 redes diferentes.</p><div class="prog"><i></i></div></div> <div class="meta">24 min · abrir →</div> </a> <a class="au on" data-aula="4" href="#aula-4"> <div class="num">4</div> <div><h3>O atendente que fala: IA por voz</h3><p>Avalie um atendente de IA por voz como profissional: os 5 jeitos como ele falha e o que exigir antes do cliente.</p><div class="prog"><i></i></div></div> <div class="meta">20 min · abrir →</div> </a> <a class="au on" data-aula="5" href="#aula-5"> <div class="num">5</div> <div><h3>Confiar ou conferir? Teste antes do cliente</h3><p>Monte um gabarito de 5 perguntas do seu trabalho e diga, com número, se a IA está pronta para o seu cliente.</p><div class="prog"><i></i></div></div> <div class="meta">22 min · abrir →</div> </a> <a class="au on" data-aula="6" href="#aula-6"> <div class="num">6</div> <div><h3>Um assistente com a memória do seu negócio</h3><p>Escreva o manual que faz qualquer assistente de IA responder do seu jeito desde a primeira pergunta.</p><div class="prog"><i></i></div></div> <div class="meta">22 min · abrir →</div> </a> <a class="au on" data-aula="7" href="#aula-7"> <div class="num">7</div> <div><h3>Agentes que trabalham enquanto você dorme</h3><p>Decida quanta liberdade dar a um agente de IA — e saiba onde fica o botão de parar de cada tarefa.</p><div class="prog"><i></i></div></div> <div class="meta">20 min · abrir →</div> </a> <a class="au on" data-aula="8" href="#aula-8"> <div class="num">8</div> <div><h3>Vendendo para empresas grandes</h3><p>Preencha o mapa de 6 perguntas que transforma conversa com empresa grande em contrato assinado.</p><div class="prog"><i></i></div></div> <div class="meta">22 min · abrir →</div> </a> </div> </div></section> <footer><div class="wrap">Como montar um negócio de serviços de IA · Arckhé</div></footer> </section> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
 </body></html>
